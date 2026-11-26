@@ -1,5 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App3.jsx'
+import App from './App2.jsx'
+import axios from 'axios'
 
-createRoot(document.getElementById('root')).render(<App />)
+axios.get("http://localhost:3001/persons").then( response => {
+        const people = response.data;
+        createRoot(document.getElementById('root')).render(<App persons={people}/>)
+    }
+)
