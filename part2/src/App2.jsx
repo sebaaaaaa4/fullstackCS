@@ -40,26 +40,46 @@ const App = () => {
     }
   }
 
+  const Filter = (props) => {
+    return (
+        <form>
+            filter shown with<input value={filter} onChange={() => handleTextChange(event, setFilter)}/>
+        </form>
+    )
+  }
+
+  const PersonForm = () => {
+    return (
+        <form onSubmit={() => addName()}>
+            <div>name: <input value={newName} onChange={() => handleTextChange(event, setNewName)}/></div>
+            <div>number: <input value={newNum} onChange={() => handleTextChange(event, setNewNum)}/></div>
+            <div><button type="submit">add</button></div>
+        </form>
+    )
+  }
+
+  const Persons = () => {
+    return (
+        <div>
+            {
+                persons.filter(function (str) {
+                    return str.name.match(filter)
+                }).map((items, f) => {
+                    return <span key={f}><br/>{items.name} {items.number}</span>
+                })
+            }
+        </div>
+    )
+  }
+
   return (
     <div>
       <h2>Phonebook</h2>
-      <form>
-        filter shown with<input value={filter} onChange={() => handleTextChange(event, setFilter)}/>
-      </form>
-      <h2>add a new</h2>
-      <form onSubmit={() => addName()}>
-        <div>name: <input value={newName} onChange={() => handleTextChange(event, setNewName)}/></div>
-        <div>number: <input value={newNum} onChange={() => handleTextChange(event, setNewNum)}/></div>
-        <div><button type="submit">add</button></div>
-      </form>
-      <h2>Numbers</h2>
-      {
-        persons.filter(function (str) {
-            return str.name.match(filter)
-        }).map((items, f) => {
-            return <span key={f}><br/>{items.name} {items.number}</span>
-        })
-      }
+      <Filter/>
+      <h3>add a new</h3>
+      <PersonForm/>
+      <h3>Numbers</h3>
+      <Persons/>
     </div>
   )
 }
