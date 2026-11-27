@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import axios from 'axios'
 
 const App = (props) => {
   const [persons, setPersons] = useState(props.persons)
@@ -23,13 +24,18 @@ const App = (props) => {
     }
     else{
         const newContact = {
-            id: String(persons.length+1),
+            id: persons.length+1,
             name: newName,
             number: newNum
         }
-        setPersons(persons.concat(newContact))
-        setNewName('')
-        setNewNum('')
+        axios.post("http://localhost:3001/persons", newContact).then(
+            response =>{
+                console.log(response);
+                setPersons(persons.concat(newContact))
+                setNewName('')
+                setNewNum('')
+            }
+        );
     }
   }
 

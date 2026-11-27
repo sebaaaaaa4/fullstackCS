@@ -8,3 +8,5 @@ axios.get("http://localhost:3001/persons").then( response => {
         createRoot(document.getElementById('root')).render(<App persons={people}/>)
     }
 )
+
+// npx json-server --port 3001 db.json
