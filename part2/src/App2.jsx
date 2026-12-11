@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import axios from 'axios'
 
+var db = "http://localhost:3001/persons";
+
 const App = (props) => {
   const [persons, setPersons] = useState(props.persons)
   const [newName, setNewName] = useState('')
@@ -10,6 +12,13 @@ const App = (props) => {
   const handleTextChange = (event, stateFunc) => {
     event.preventDefault();
     stateFunc(event.target.value)
+  }
+
+  const handleDeletion = (event, objectID) => {
+    event.preventDefault();
+    if(confirm("Delete " + persons[objectID].name + " ?")){
+        axios.delete(db + "/" + objectID);
+    }
   }
 
   const addName = () => {
@@ -28,7 +37,7 @@ const App = (props) => {
             name: newName,
             number: newNum
         }
-        axios.post("http://localhost:3001/persons", newContact).then(
+        axios.post(db, newContact).then(
             response =>{
                 console.log(response);
                 setPersons(persons.concat(newContact))
@@ -64,7 +73,9 @@ const App = (props) => {
                 persons.filter(function (str) {
                     return str.name.match(filter)
                 }).map((items, f) => {
-                    return <span key={f}><br/>{items.name} {items.number}</span>
+                    return (
+                        <span key={f}><br/>{items.name} {items.number}<button onClick={() => handleDeletion(event, f)}>delete</button></span>
+                    )
                 })
             }
         </div>
